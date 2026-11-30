@@ -1,3 +1,5 @@
+**Ver a tela online:** https://alexander-duarte.github.io/atos-fintech/
+
 # ATOS – Painel "Sobra Segura"
 
 Tela do **ATOS (Assistente Transformador de Objetivos e Sonhos)**, fintech de educação financeira do meu projeto na FIAP, recriada em **HTML, CSS e Tailwind CSS** a partir do protótipo desktop da Fase 2.
