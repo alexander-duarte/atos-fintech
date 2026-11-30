@@ -1,0 +1,60 @@
+/* =============================================================
+   ATOS – arquivo de entrada do Tailwind CSS (v4)
+
+   Aqui fica a configuração do Tailwind: as cores e a fonte do ATOS.
+   O Tailwind lê o index.html, encontra as classes usadas e gera o
+   css/tailwind.css, que é o arquivo que a página carrega.
+
+   Para gerar o css/tailwind.css de novo (opcional):
+     npm install
+     npm run build:css
+   ============================================================= */
+
+@import "tailwindcss" source(none);
+
+/* Classes usadas pela página */
+@source "../index.html";
+
+/* Identidade visual do ATOS */
+@theme {
+  /* Fonte Inter (arquivos locais em /fonts, declarados no css/style.css) */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Remove as cores padrão do Tailwind: só a paleta do ATOS fica disponível */
+  --color-*: initial;
+
+  --color-white: #ffffff;
+
+  /* Marinho: menu e fundos escuros */
+  --color-marinho-950: #0b1f44;
+  --color-marinho-900: #13294f;
+  --color-marinho-400: #8da0c8;
+  --color-marinho-300: #a9b7d6;
+
+  /* Azul: cor de ação (botões, links e item ativo do menu) */
+  --color-azul-50: #eaf0ff;
+  --color-azul-100: #d1e0ff;
+  --color-azul-600: #2f6bff;
+  --color-azul-700: #1f57e6;
+  --color-azul-800: #1849a9;
+
+  /* Cinzas: textos, bordas e fundo da página */
+  --color-cinza-50: #f4f6fb;
+  --color-cinza-100: #f2f4f7;
+  --color-cinza-200: #e4e7ec;
+  --color-cinza-400: #98a2b3;
+  --color-cinza-500: #667085;
+  --color-cinza-900: #101828;
+
+  /* Verde: Sobra Segura (situação positiva) */
+  --color-verde-50: #e7f8ef;
+  --color-verde-200: #bdf0d4;
+  --color-verde-300: #6ee7b7;
+  --color-verde-500: #12b76a;
+  --color-verde-700: #067647;
+
+  /* Laranja: atenção (gastos supérfluos) */
+  --color-laranja-50: #fef3e2;
+  --color-laranja-500: #f79009;
+  --color-laranja-900: #93370d;
+}

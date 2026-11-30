@@ -1,0 +1,7 @@
+# Dependências do Node (criadas pelo npm install)
+node_modules/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

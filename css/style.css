@@ -1,0 +1,102 @@
+/* =============================================================
+   ATOS – estilos próprios do projeto
+
+   O layout e o visual da tela são feitos com Tailwind CSS
+   (classes no index.html, geradas em css/tailwind.css).
+   Este arquivo complementa o Tailwind com o que ele não traz
+   pronto: fonte local, menu rolável no celular, animação das
+   barras, acessibilidade e impressão.
+   ============================================================= */
+
+
+/* 1. Fonte Inter em arquivos locais: a página fica igual mesmo sem internet */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-SemiBold.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* 2. Texto selecionado com a cor da marca */
+::selection {
+  background-color: var(--color-azul-100, #d1e0ff);
+  color: var(--color-cinza-900, #101828);
+}
+
+
+/* 3. Menu no celular: rola para o lado sem mostrar a barra de rolagem */
+.menu-rolavel {
+  scrollbar-width: none;            /* Firefox */
+}
+
+.menu-rolavel::-webkit-scrollbar {
+  display: none;                    /* Chrome, Edge e Safari */
+}
+
+
+/* 4. Barras dos gráficos crescem da esquerda para a direita ao abrir a página */
+.barra {
+  transform-origin: left center;
+  animation: barra-crescer 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes barra-crescer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+
+/* 5. Acessibilidade: sem animações para quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .barra {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* 6. Impressão: imprime só o conteúdo do painel, sem menu e botões */
+@media print {
+  body {
+    background-color: #ffffff;
+  }
+
+  .nao-imprimir {
+    display: none !important;
+  }
+
+  main {
+    padding-left: 0 !important;
+  }
+
+  .barra {
+    animation: none;
+  }
+}
